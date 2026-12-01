@@ -160,9 +160,9 @@ Le lemme suivant est un outil de base pour étudier des ensembles inductifs.
 
 \begin{lemma}[Lecture unique]\label{lem.lecture_unique}
   Soit une signature $(C,\arite)$ et l'ensemble $X$ engendré par cette
-  signature. Alors pour tout élément $x \in X$, il existe $c\in C$ et
-  $x_1,\ldots,x_p \in X$ (possiblement une famille vide si $\arite(c) = 0$)
-  telle que $p = \arite(c)$ et $x = (c,x_1,\ldots,x_p)$.
+  signature. Alors pour tout élément $x \in X$, il existe un unique $c\in C$ et
+  d'uniques $x_1,\ldots,x_p \in X$ (possiblement une famille vide si
+  $\arite(c) = 0$) avec $p = \arite(c)$ et tels que $x = (c,x_1,\ldots,x_p)$.
 \end{lemma}
 
 \begin{proof}
@@ -175,7 +175,8 @@ Le lemme suivant est un outil de base pour étudier des ensembles inductifs.
   \item si $n = m+1$, alors $x\in X_n$ signifie que
     \[x \in \compr{(c,x_1,\ldots,x_p)}{c\in C, (x_1,\ldots,x_p)\in(X_m)^p,
     \arite(c) = p}\]
-    d'où le résultat par définition.\qedhere
+    d'où le résultat par définition, l'unicité découlant du fait que des tuples
+    sont égaux si et seulement si leurs composantes le sont.\qedhere
   \end{itemize}
 \end{proof}
 
@@ -232,7 +233,8 @@ pour aller d'un coin à l'autre du carré sont égaux.
 
 \begin{center}
   \begin{tikzcd}
-    X^{\arite(c)} \ar[r,"f^{\arite(c)}"]\ar[d,"c"] & Y^{\arite(c)} \ar[d,"f_c"] \\
+    X^{\arite(c)} \ar[r,"f^{\arite(c)}"]\ar[d,"c"] &
+    Y^{\arite(c)} \ar[d,"f_c"] \\
     X \ar[r,"f"] & Y
   \end{tikzcd}
 \end{center}
@@ -241,8 +243,9 @@ pour aller d'un coin à l'autre du carré sont égaux.
   Soit $(X_n)$ la suite d'ensembles construite précédemment pour définir $X$. On
   va prouver par récurrence sur $n$ la proposition suivante~:
   \begin{multline*}
-    \forall n\in \bN, \exists ! \makeFunName{f_n}{X_n}{Y}, \forall c \in C,\\
-    \forall (x_1,\ldots,x_p)\in (X_n)^{\arite(c)}, f_n((c,x_1,\ldots,x_p))
+    \forall n\in \bN, \exists ! \makeFunName{f_n}{X_n}{Y},
+    \forall (c,x_1,\ldots,x_p)\in (X_n)^{\arite(c)},\\
+    f_n((c,x_1,\ldots,x_p))
     = f_c(f_n(x_1),\ldots,f_n(x_p))
   \end{multline*}
   \begin{itemize}
@@ -270,12 +273,19 @@ pour aller d'un coin à l'autre du carré sont égaux.
     $f_{n+1} = g$, d'où l'unicité de $f_{n+1}$.
   \end{itemize}
 
-  \noindent
-  Soit $x \in X$, par définition on trouve $n\in \mathbb N$ tel que $x \in X_n$,
-  et on peut donc définir $f(x) = f_n(x)$. Pour montrer que la fonction est
-  unique, il suffit de remarquer que toute fonction $X \to Y$ vérifiant les
-  prémisses du théorème induit une fonction sur chaque $X_n$, et doit donc
-  coïncider avec chaque $f_n$ sur $X_n$.
+  On remarque que, pour chaque deux nombres $n,m\in\bN$ tels que $n < m$ et
+  $x \in X_n$, $f_n(x) = f_m(x)$. En effet, par unicité des fonctions
+  $(f_n)_{n\in\bN}$, la restriction de $f_m$ à $X_n$ doit être égale à $f_n$,
+  donc les deux fonctions donnent la même valeur à $x$.
+
+  On considère maintenant, pour $x\in X$, la fonction $f(x) = f_n(x)$ où
+  $n$ est un entier quelconque tel que $x\in X_n$ (le choix de ce $n$ n'importe
+  pas d'après l'argument précédent, tous les choix donnant le même résultat).
+  La fonction ainsi définie vérifie bien l'égalité souhaitée, puisqu'elle la
+  vérifie à tous les étages $X_n$.
+  De plus, toute autre fonction $\makeFunName{g}{X}{Y}$ vérifiant les prémisses
+  du théorème induit sur chaque $X_n$ une fonction qui doit coïncider avec
+  $f_n$, d'où l'égalité $f = g$.
 \end{proof}
 
 \begin{remark}
@@ -639,7 +649,7 @@ théorème de Knaster-Tarski.
   fonction croissante pour l'inclusion. On définit
   \[\makeFun{g_f}{\powerset(X)}{\powerset(X)}{\varPt}{\varPt\cup f(\varPt)}\]
   Montrer que $g_f$ est croissante pour l'inclusion et que pour tout
-  $\varPt\in\powerset(X), \varPt\subseteq f(\varPt)$.
+  $\varPt\in\powerset(X), \varPt\subseteq g_f(\varPt)$.
 \end{exercise}
 
 \noindent
@@ -897,12 +907,12 @@ $a,b\in A$, en prenant les conventions de l'exercice \ref{exo.pair_list}.
   \begin{center}
     \bottomAlignProof
     \AxiomC{}
-    \UnaryInfC{$\varlist \prefOrd \varlist$}
+    \UnaryInfC{$\nil \prefOrd \varlist$}
     \DisplayProof
     \qquad
     \bottomAlignProof
     \AxiomC{$\varlist \prefOrd \varlist'$}
-    \UnaryInfC{$a \Cons \varlist \prefOrd \varlist'$}
+    \UnaryInfC{$\varlist \prefOrd a \Cons \varlist'$}
     \DisplayProof
   \end{center}
   Montrer que $\mathord{\prefOrd}$ est une relation d'ordre sur
@@ -918,13 +928,14 @@ $a,b\in A$, en prenant les conventions de l'exercice \ref{exo.pair_list}.
     \DisplayProof
     \qquad
     \bottomAlignProof
-    \AxiomC{$a \leq b$}
+    \AxiomC{$a < b$}
     \UnaryInfC{$a \Cons \varlist \lexleq b \Cons \varlist'$}
     \DisplayProof
     \qquad
     \bottomAlignProof
     \AxiomC{$\varlist \lexleq \varlist'$}
     \UnaryInfC{$a \Cons \varlist \lexleq a \Cons \varlist'$}
+    \DisplayProof
   \end{center}
   Montrer que $\mathord{\lexleq}$ est une relation d'ordre sur $\List(A)$.
   Est-elle totale~?
@@ -959,13 +970,13 @@ $a,b\in A$, en prenant les conventions de l'exercice \ref{exo.pair_list}.
   \end{cases}\]
 \end{exercise}
 
-\begin{exercise}[Clôture transitive et réflexive]\label{exo.rtClot}
+\begin{exercise}[Clôture réflexive et transitive]\label{exo.rtClot}
   Soit $X$ un ensemble et $\varRR$ une relation binaire sur $X$. On définit la
   relation $\rtClot{\varRR}$ par les règles
   \begin{center}
     \bottomAlignProof
     \AxiomC{}
-    \UnaryInfC{$x\rtClot{\varRR} y$}
+    \UnaryInfC{$x\rtClot{\varRR} x$}
     \DisplayProof
     \qquad
     \bottomAlignProof
@@ -974,9 +985,9 @@ $a,b\in A$, en prenant les conventions de l'exercice \ref{exo.pair_list}.
     \BinaryInfC{$x\rtClot{\varRR} z$}
     \DisplayProof
   \end{center}
-  Montrer que $\rtClot{\varRR}$ est une relation transitive qui contient
-  $\varRR$. Montrer que pour toute relation binaire $\varRR'$ transitive telle
-  que $\mathord{\varRR}\subseteq \mathord{\varRR'}$,
+  Montrer que $\rtClot{\varRR}$ est une relation réflexive et transitive qui
+  contient $\varRR$. Montrer que pour toute relation binaire $\varRR'$ réflexive
+  et transitive telle que $\mathord{\varRR}\subseteq \mathord{\varRR'}$,
   $\mathord{\rtClot{\varRR}} \subseteq \mathord{\varRR'}$.
 
   \noindent
@@ -1029,13 +1040,13 @@ $a,b\in A$, en prenant les conventions de l'exercice \ref{exo.pair_list}.
   \begin{center}
     \bottomAlignProof
     \AxiomC{}
-    \UnaryInfC{$x \rtsClot{\varRR} y$}
+    \UnaryInfC{$x \rtsClot{\varRR} x$}
     \DisplayProof
     \qquad
     \bottomAlignProof
     \AxiomC{$x \rtsClot{\varRR} y$}
     \AxiomC{$y \varRR z$}
-    \BinaryInfC{$x \rtsClot{\varRR} y$}
+    \BinaryInfC{$x \rtsClot{\varRR} z$}
     \DisplayProof
     \qquad
     \bottomAlignProof
@@ -1241,7 +1252,7 @@ $a,b\in A$, en prenant les conventions de l'exercice \ref{exo.pair_list}.
   $\node(a,g,d)$ où $g$ et $d$ sont non vides et où l'on souhaite supprimer
   une valeur $b$.
   \begin{pbQuest}
-  \item Définir la fonction $\min$ (resp. $\max$) qui, à un arbre
+  \item Définir la fonction $\max$ (resp. $\min$) qui, à un arbre
     $\varTree \in \ABR(A)$ non vide associe l'étiquette la plus élevée
     (resp. la plus petite) apparaissant dans $\varTree$.
   \item Montrer que si $\remove(g,\max(g))$ est un $\ABR$, alors
